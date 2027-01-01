@@ -3,6 +3,22 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffbf4;color:#37291f;font:16px Georgia,serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none}header,nav,.row,footer{display:flex;align-items:center;gap:3vw}header,footer{padding:20px 6%;justify-content:space-between}nav,a.btn,button,input,select,textarea{font:14px Arial}nav a:hover,footer a:hover{color:#ad612d}.brand{font:32px Georgia;letter-spacing:-2px;text-align:center;position:relative}.brand:after{content:'✦';position:absolute;color:#b57b29;top:-7px;right:-10px;font-size:17px}small,.tag{display:block;font:600 11px Arial;letter-spacing:3px;text-transform:uppercase;color:#975a27}small{font-size:9px;margin-top:4px}.btn{display:inline-flex;gap:19px;align-items:center;background:#77402f;color:white;border-radius:35px;padding:15px 24px}.btn:hover{background:#522a1e}.btn span{font-size:18px}main{background:linear-gradient(90deg,#fff4e5ed,#fff3e0a1 35%,transparent 64%),url(hero.webp) center/cover;padding:clamp(76px,8vw,145px) 7%}.tag:before{content:'✦';margin-right:12px;font-size:16px}h1,h2{font-weight:400;letter-spacing:-.055em;margin:22px 0}h1{font-size:clamp(61px,6.8vw,125px);line-height:.98}i{color:#934f37}p{font:16px/1.7 Arial;color:#634f42;max-width:415px;margin:22px 0 30px}.line{font:14px Arial;border-bottom:1px solid;padding:6px 0}section{text-align:center;padding:62px 6%}h2{font-size:clamp(40px,4vw,74px);margin:12px 0 34px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.grid button{font:20px Georgia;padding:16px 6px;border-radius:12px}.grid button:hover{background:#fbeedd}svg{display:block;margin:0 auto 18px;width:54px;height:54px;stroke:#aa702c;stroke-width:1.45;fill:none;stroke-linecap:round;stroke-linejoin:round}#about,dialog{background:#fae9dd}section p{margin:20px auto 30px;max-width:590px}dialog{width:min(460px,94%);border:none;padding:36px;border-radius:20px;color:inherit}dialog::backdrop{background:#29170488}dialog h2{font-size:40px}input,select,textarea{display:block;padding:13px;width:100%;margin:12px 0;border:1px solid #c9ab95;border-radius:8px;background:#fffaf4}#close{float:right;font-size:25px}footer{flex-wrap:wrap}#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}img,video{width:100%;max-height:70vh;object-fit:contain}figure{margin:0}#menu{display:none}
 @media(max-width:800px){nav{display:none}nav.open{display:grid;position:absolute;top:72px;left:0;width:100%;padding:24px;background:#fffbf4;z-index:3;gap:24px}#menu{display:block;font-size:21px}.brand{font-size:25px}small{font-size:7px}header{padding:16px 4%}header .btn{margin-left:auto;padding:11px 14px;font-size:12px;gap:8px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:55px 6% 290px;background:linear-gradient(#fff3e3 36%,transparent 72%),url(hero.webp) 77% bottom/auto 58% no-repeat,#fff3e3}h1{font-size:clamp(50px,12vw,74px)}.row{gap:20px}.btn{padding:14px 17px;gap:10px}.tag{font-size:10px;letter-spacing:2px}footer{gap:24px}}
 .phones{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}.phones a{white-space:nowrap;line-height:44px}.phones small{margin:0}@media(max-width:600px){.phones{display:grid;gap:0}}
+#pick{display:flex;align-items:center;gap:12px;width:100%;background:#fffaf4;border:1px solid #c9ab95;border-radius:8px;padding:12px;color:#77402f}
+#pick svg{width:20px;height:20px;margin:0;stroke:currentColor;stroke-width:1.7}
+#pick:hover,form :focus-visible,#calendar button:focus-visible{outline:2px solid #a36341;outline-offset:2px}
+#calendar{padding:22px;width:min(400px,96%);background:#fffaf4}
+#calendar h2{font-size:28px;margin:0 0 15px}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#calendar button{min-height:40px;border-radius:24px;padding:0 10px}
+#calendar select{width:auto;flex:1;background:#fae9dd;border:0;padding:10px 5px;margin:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:12px 0;gap:2px}
+.days span{font:12px Arial;color:#805039;padding:8px 0}
+#calendar .days button{padding:0}
+#calendar button:disabled{color:#bdb3aa;cursor:default}
+#calendar button:enabled:hover{background:#fae9dd;color:#753d2a}
+#calendar [aria-current]{box-shadow:inset 0 0 0 1px #b57b29}
+#calendar [aria-pressed=true],#calendar .choose{background:#77402f;color:white}
+@media(max-width:480px){dialog,#calendar{padding:16px}#calendar button{padding:0 7px}form input,form select{font-size:16px}}
 </style>
 <header id="home"><a class="brand" href="#">Yellow Affair<small>Event Planner</small></a><nav onclick="this.classList.remove('open')"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><button class="btn" onclick="plan()">Plan Your Event <span>↗</span></button><button id="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
 <main><div class="tag">Plan • Celebrate • Cherish</div><h1>Moments made<br><i>unforgettable.</i></h1><p>From intimate gatherings to grand weddings, we plan every detail so you can enjoy every moment.</p><div class="row"><button class="btn" onclick="plan()">Plan Your Event <span>↗</span></button><a class="line" href="#services">Our Services ↓</a></div></main>
@@ -10,11 +26,59 @@
 <section id="portfolio" hidden><h2>Our <i>celebrations</i></h2><div id="photos"></div></section>
 <section id="about"><div class="tag">About Yellow Affair</div><h2>A celebration that feels <i>like you.</i></h2><p>We start with the people you're bringing together. From the colours at the entrance to the timing of the last toast, we shape the décor, coordinate vendors and keep your event running smoothly.</p><button class="btn" onclick="plan()">Tell us your ideas ↗</button></section>
 <footer id="contact"><a class="brand" href="#">Yellow Affair<small>Event Planner</small></a><div class="phones"><small>Call us</small><a href="tel:+918332800269">+91 83328 00269</a><a href="tel:+919154155556">+91 91541 55556</a></div><a href="https://www.instagram.com/yellowaffair/" target="_blank">Instagram · @yellowaffair ↗</a></footer>
-<dialog id="box"><button id="close" aria-label="Close" onclick="box.close()">×</button><div id="bodybox"></div></dialog>
+<dialog id="calendar" aria-labelledby="calTitle"></dialog><dialog id="box"><button id="close" aria-label="Close" onclick="box.close()">×</button><div id="bodybox"></div></dialog>
 <script>
 const names=['Weddings','Corporate Events','Birthdays','Engagements & Anniversaries','Baby Showers','Private Parties'],icons=['M30 29a13 13 0 1 1-26 0a13 13 0 1 1 26 0M48 29a13 13 0 1 1-26 0a13 13 0 1 1 26 0M17 16l-6-7 3-4h7l3 4zM11 9h13','M5 43h42M9 43V15h13M19 43V6h23v37M25 13h3m5 0h3M25 20h3m5 0h3M25 27h3m5 0h3M27 43v-9h7v9','M4 43h44M8 43V25Q8 21 12 21H40Q44 21 44 25V43M8 28q6 10 12 0q6 10 12 0q6 10 12 0M16 21v-8m10 8v-8m10 8v-8M16 9V6m10 3V4m10 5V6','M26 44L6 22C-2 5 18 0 26 15C34 0 54 5 46 22Z M26 22v12M20 28h12','M5 22h37q0 15-18 15T5 22M5 22Q5 5 22 5v17M42 22l4-8h4M19 42a5 5 0 1 1-10 0a5 5 0 1 1 10 0M39 42a5 5 0 1 1-10 0a5 5 0 1 1 10 0','M5 46l10-29 20 20zM12 26l14 14M9 35l8 8M23 17Q31 12 26 5M32 24Q41 15 47 21M36 31l8 1M36 9h8M40 5v8'];
 document.querySelector('.grid').innerHTML=names.map((n,i)=>'<button onclick="plan('+i+')"><svg viewBox="0 0 52 52"><path d="'+icons[i]+'"/></svg>'+n+'</button>').join('');
-function plan(i=0){bodybox.innerHTML='<h2>Plan your event</h2><form><select aria-label="Event type">'+names.map(n=>'<option>'+n+'</option>').join('')+'</select><input placeholder="Your name" required><input placeholder="Event date or month"><input placeholder="City or venue"><input placeholder="Estimated guests" type="number" min="1"><button class="btn">Prepare Instagram message →</button></form>';let f=bodybox.querySelector('form');f.elements[0].selectedIndex=i;f.onsubmit=e=>{e.preventDefault();let [s,n,d,c,g]=Array.from(f.elements,x=>x.value);bodybox.innerHTML='<h2>Your enquiry</h2><p>Copy this message and paste it into an Instagram DM to @yellowaffair.</p><textarea rows="6"></textarea><button class="btn" id="copy">Copy message</button> <a class="line" href="https://www.instagram.com/yellowaffair/" target="_blank">Open Instagram ↗</a>';let t=bodybox.querySelector('textarea');t.value='Hi Yellow Affair! I’m '+n+'. Could you share availability and pricing for '+s+'? '+[d,c,g&&g+' guests'].filter(Boolean).join(' • ');copy.onclick=async()=>{t.select();try{await navigator.clipboard.writeText(t.value);copy.textContent='Copied ✓'}catch{copy.textContent='Select and copy'}}};box.showModal()}
+function setupCalendar(trigger){
+  const cal=document.getElementById('calendar');
+  const [year,month,day]=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date()).split('-').map(Number);
+  const start=year*12+month-1;
+  let chosen=start, selected=0;
+  trigger.onclick=()=>{
+    let cursor=chosen;
+    cal.innerHTML=`<div class="calbar"><h2 id="calTitle">Event date</h2><button aria-label="Close calendar">✕</button></div>
+    <div class="calbar"><button aria-label="Previous month">❮</button><select aria-label="Month"></select><select aria-label="Year"></select><button aria-label="Next month">❯</button></div>
+    <div class="days"></div><div class="calbar"><button>Clear</button><button class="choose">Month only</button></div>`;
+    const [closeBtn,prev,next,clear,flex]=cal.querySelectorAll('button');
+    const [months,years]=cal.querySelectorAll('select');
+    const grid=cal.querySelector('.days');
+    const labels='January February March April May June July August September October November December'.split(' ');
+    labels.forEach((label,i)=>months.add(new Option(label,i)));
+    for(let y=year;y<=year+20;y++)years.add(new Option(y,y));
+    function choose(n,value){
+      selected=n;chosen=value?cursor:start;
+      trigger.value=value;
+      trigger.querySelector('span').textContent=value||'Choose date or month';
+      trigger.setAttribute('aria-label','Event date, '+(value||'choose date or month'));
+      cal.close();
+    }
+    function render(){
+      const y=Math.floor(cursor/12),m=cursor%12;
+      months.value=m;years.value=y;
+      [...months.options].forEach((o,i)=>o.disabled=y*12+i<start);
+      prev.disabled=cursor===start;next.disabled=y===year+20&&m===11;
+      flex.textContent='Any day in '+labels[m];
+      flex.onclick=()=>choose(0,labels[m]+' '+y+' (flexible)');
+      grid.innerHTML='Su Mo Tu We Th Fr Sa'.split(' ').map(w=>'<span>'+w+'</span>').join('');
+      for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+        const b=document.createElement('button');
+        const label=String(n).padStart(2,'0')+' '+labels[m].slice(0,3)+' '+y;
+        b.textContent=n;b.setAttribute('aria-label',label);
+        b.setAttribute('aria-pressed',chosen===cursor&&selected===n);
+        if(n===1)b.style.gridColumnStart=new Date(y,m,1).getDay()+1;
+        b.disabled=cursor===start&&n<day;
+        if(cursor===start&&n===day)b.setAttribute('aria-current','date');
+        b.onclick=()=>choose(n,label);grid.append(b);
+      }
+    }
+    closeBtn.onclick=()=>cal.close();clear.onclick=()=>choose(0,'');
+    prev.onclick=()=>{cursor--;render()};next.onclick=()=>{cursor++;render()};
+    months.onchange=years.onchange=()=>{cursor=Math.max(start,years.value*12+Number(months.value));render()};
+    render();cal.showModal();
+  };
+}
+function plan(i=0){bodybox.innerHTML='<h2>Plan your event</h2><form><select aria-label="Event type">'+names.map(n=>'<option>'+n+'</option>').join('')+'</select><input placeholder="Your name" required><button type="button" id="pick" aria-haspopup="dialog" aria-label="Event date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span>Choose date or month</span></button><input placeholder="City or venue"><input placeholder="Estimated guests" type="number" min="1"><button class="btn">Prepare Instagram message →</button></form>';let f=bodybox.querySelector('form');f.elements[0].selectedIndex=i;setupCalendar(f.querySelector("#pick"));f.onsubmit=e=>{e.preventDefault();let [s,n,d,c,g]=Array.from(f.elements,x=>x.value);bodybox.innerHTML='<h2>Your enquiry</h2><p>Copy this message and paste it into an Instagram DM to @yellowaffair.</p><textarea rows="6"></textarea><button class="btn" id="copy">Copy message</button> <a class="line" href="https://www.instagram.com/yellowaffair/" target="_blank">Open Instagram ↗</a>';let t=bodybox.querySelector('textarea');t.value='Hi Yellow Affair! I’m '+n+'. Could you share availability and pricing for '+s+'? '+[d,c,g&&g+' guests'].filter(Boolean).join(' • ');copy.onclick=async()=>{t.select();try{await navigator.clipboard.writeText(t.value);copy.textContent='Copied ✓'}catch{copy.textContent='Select and copy'}}};box.showModal()}
 </script>
 <script>
 const events = []; 
