@@ -6,20 +6,49 @@
 #pick{display:flex;align-items:center;gap:12px;width:100%;background:#fffaf4;border:1px solid #c9ab95;border-radius:8px;padding:12px;color:#77402f}
 #pick svg{width:20px;height:20px;margin:0;stroke:currentColor;stroke-width:1.7}
 #pick:hover,form :focus-visible,#calendar button:focus-visible{outline:2px solid #a36341;outline-offset:2px}
-#calendar{padding:22px;width:min(400px,96%);background:#fffaf4}
-#calendar h2{font-size:28px;margin:0 0 15px}
-.calbar{display:flex;align-items:center;justify-content:space-between;gap:4px}
-#calendar button{min-height:40px;border-radius:24px;padding:0 10px}
-#calendar select{width:auto;min-width:0;flex:1;background:#fae9dd;border:0;padding:10px 5px;margin:0}
-.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:12px 0;gap:2px}
-.days span{font:12px Arial;color:#805039;padding:8px 0}
-#calendar .days button{padding:0}
-#calendar button:disabled{color:#bdb3aa;cursor:default}
-#calendar button:enabled:hover{background:#fae9dd;color:#753d2a}
-#calendar [aria-current]{box-shadow:inset 0 0 0 1px #b57b29}
-#calendar [aria-pressed=true],#calendar .choose{background:#77402f;color:white}
-@media(max-width:480px){dialog,#calendar{padding:16px}#calendar button{padding:0 7px}form input,form select{font-size:16px}}
-
+#calendar{width:min(438px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:24px;background:#fffaf4;border:1px solid #eddbc9;border-radius:20px;box-shadow:0 18px 60px #29170445;overflow:auto;font:14px Arial}
+#calendar::backdrop{background:#30231755}
+#calendar [hidden]{display:none!important}
+#calendar h2{font-size:32px;line-height:1.1;letter-spacing:-.045em;margin:0}
+#calendar button{font:600 14px/1.3 Arial;color:#624332;min-height:42px;border-radius:10px;padding:8px}
+#calendar button:focus-visible{outline:2px solid #a36341;outline-offset:2px}
+#calendar button:disabled{color:#bcb1a8;cursor:default;opacity:.7}
+#calendar button:enabled:hover{background:#f9eadc;border-color:#d8aa84}
+#calendar .calbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#calendar .calhead{margin-bottom:20px}
+#calendar .cal-close{font-size:22px}
+#calendar .cal-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;min-height:40px;padding:8px;border:1px solid #ead6c5;background:#fffdf9;border-radius:50%}
+#calendar svg{width:18px;height:18px;margin:0;stroke:currentColor;stroke-width:1.8}
+#calendar .period-controls{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(72px,.62fr) 40px;gap:6px;margin-bottom:12px;align-items:center}
+#calendar .period{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0;border:1px solid #e6d4c5;background:#fffdf9;padding:8px 10px;font-size:14px}
+#calendar .period svg{width:15px;height:15px;flex:0 0 15px;color:#a46932}
+#calendar .period[aria-pressed="true"]{border-color:#af714e;background:#fae7d8;color:#77402f}
+#calendar .period[aria-pressed="true"] svg{transform:rotate(180deg)}
+#calendar .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 9px;color:#5e4032;font:600 12px Arial}
+#calendar .panel-heading button{min-height:36px;padding:7px;color:#80513c;text-decoration:underline;font-size:12px}
+#calendar .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;margin:9px 0 14px;gap:3px}
+#calendar .days span{font:600 11px Arial;color:#86624a;padding:9px 0}
+#calendar .days button{padding:0;border:1px solid transparent;min-height:40px;aspect-ratio:1;max-width:100%;border-radius:50%;font-weight:400}
+#calendar .days button[aria-current="date"]{border-color:#b57b29}
+#calendar .days button:disabled{text-decoration:line-through;opacity:.46}
+#calendar .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+#calendar .options.years{grid-template-columns:repeat(4,minmax(0,1fr))}
+#calendar .options button{border:1px solid #e6d4c5;background:#fffdf9;min-height:47px;font-size:13px;padding:6px}
+#calendar .options button:disabled{background:#f9f3ec;border-color:#efe6de;text-decoration:line-through}
+#calendar .options button[aria-pressed="true"],#calendar .days button[aria-pressed="true"]{background:#77402f;border-color:#77402f;color:white}
+#calendar .options button[aria-pressed="true"]:hover,#calendar .days button[aria-pressed="true"]:hover{background:#6b3728;color:white}
+#calendar .calfoot{border-top:1px solid #eddbc9;padding-top:14px;margin-top:10px}
+#calendar .choose{background:#77402f;border:1px solid #77402f;color:white;padding:10px 14px}
+#calendar .choose:hover{background:#522a1e;color:white}
+#calendar .year-range{display:flex;align-items:center;text-align:center;justify-content:space-between;gap:8px;margin:12px 0 2px;color:#80513c;font:600 13px Arial}
+@media(max-width:480px){
+#calendar{padding:18px 14px}#calendar h2{font-size:28px}
+#calendar .period-controls{grid-template-columns:34px minmax(0,1fr) minmax(68px,.64fr) 34px;gap:5px}
+#calendar .cal-icon{width:34px;min-height:34px;padding:6px}
+#calendar .period{font-size:13px;padding:8px 6px;min-height:42px}
+#calendar .options{gap:5px}#calendar .options button{padding:5px 2px;font-size:12px}
+#calendar .days{gap:2px}#calendar .days button{min-height:36px}
+}
 /* Event enquiry */
 #box{width:min(580px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:28px 30px;background:#fff8ef;box-shadow:0 20px 80px #28140940;overflow:auto;border:1px solid #ead6c5}
 #box::backdrop{background:#30231799}
@@ -84,44 +113,105 @@ const names=['Weddings','Corporate Events','Birthdays','Engagements & Anniversar
 document.querySelector('.grid').innerHTML=names.map((n,i)=>'<button onclick="plan('+i+')"><svg viewBox="0 0 52 52"><path d="'+icons[i]+'"/></svg>'+n+'</button>').join('');
 function setupCalendar(trigger){
   const cal=document.getElementById('calendar');
+  const labels='January February March April May June July August September October November December'.split(' ');
   const [year,month,day]=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date()).split('-').map(Number);
-  const start=year*12+month-1;
+  const start=year*12+month-1, lastYear=year+20, end=lastYear*12+11;
+  const clamp=value=>Math.min(end,Math.max(start,value));
   let chosen=start, selected=0;
   if(trigger.value){
     const exact=trigger.value.match(/^(\d{2}) ([A-Za-z]{3}) (\d{4})$/);
     const flexible=trigger.value.match(/^([A-Za-z]+) (\d{4}) \(flexible\)$/);
-    const monthsList='January February March April May June July August September October November December'.split(' ');
-    if(exact){const m=monthsList.findIndex(x=>x.startsWith(exact[2]));chosen=Math.max(start,Number(exact[3])*12+m);selected=Number(exact[1])}
-    if(flexible){chosen=Math.max(start,Number(flexible[2])*12+monthsList.indexOf(flexible[1]))}
+    if(exact){chosen=clamp(Number(exact[3])*12+labels.findIndex(x=>x.startsWith(exact[2])));selected=Number(exact[1])}
+    if(flexible){chosen=clamp(Number(flexible[2])*12+labels.indexOf(flexible[1]))}
   }
+  const chevron=direction=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction==='prev'?'M15 18l-6-6 6-6':direction==='next'?'M9 18l6-6-6-6':'M6 9l6 6 6-6'}"/></svg>`;
   trigger.onclick=()=>{
-    let cursor=chosen;
-    cal.innerHTML=`<div class="calbar"><h2 id="calTitle">Event date</h2><button aria-label="Close calendar">✕</button></div>
-    <div class="calbar"><button aria-label="Previous month">❮</button><select aria-label="Month"></select><select aria-label="Year"></select><button aria-label="Next month">❯</button></div>
-    <div class="days"></div><div class="calbar"><button>Clear</button><button class="choose">Month only</button></div>`;
-    const [closeBtn,prev,next,clear,flex]=cal.querySelectorAll('button');
-    const [months,years]=cal.querySelectorAll('select');
-    const grid=cal.querySelector('.days');
-    const labels='January February March April May June July August September October November December'.split(' ');
-    labels.forEach((label,i)=>months.add(new Option(label,i)));
-    for(let y=year;y<=year+20;y++)years.add(new Option(y,y));
+    let cursor=chosen, view='days', yearPage=0;
+    cal.innerHTML=`<div class="calbar calhead"><h2 id="calTitle">Event date</h2><button class="cal-icon cal-close" type="button" aria-label="Close calendar">×</button></div>
+      <div class="period-controls">
+        <button class="cal-icon" type="button" data-cal="prev" aria-label="Previous month">${chevron('prev')}</button>
+        <button class="period" type="button" data-cal="month" aria-controls="calendar-panel" aria-pressed="false"><span></span>${chevron('down')}</button>
+        <button class="period" type="button" data-cal="year" aria-controls="calendar-panel" aria-pressed="false"><span></span>${chevron('down')}</button>
+        <button class="cal-icon" type="button" data-cal="next" aria-label="Next month">${chevron('next')}</button>
+      </div>
+      <div id="calendar-panel"></div>
+      <div class="calbar calfoot"><button data-cal="clear" type="button">Clear date</button><button class="choose" type="button"></button></div>`;
+    const find=key=>cal.querySelector('[data-cal="'+key+'"]');
+    const prev=find('prev'),next=find('next'),monthButton=find('month'),yearButton=find('year'),clear=find('clear');
+    const panel=cal.querySelector('#calendar-panel'),footer=cal.querySelector('.calfoot'),flex=cal.querySelector('.choose');
     function choose(n,value){
       selected=n;chosen=value?cursor:start;
       trigger.value=value;
       trigger.querySelector('span').textContent=value||'Choose date or month';
       trigger.setAttribute('aria-label','Event date, '+(value||'choose date or month'));
-      cal.close();
+      cal.close();trigger.focus({preventScroll:true});
+    }
+    function changeView(target,focus){
+      view=target;
+      if(view==='years')yearPage=Math.floor((Math.floor(cursor/12)-year)/12);
+      render();
+      if(focus) {
+        const current=panel.querySelector('button[aria-pressed="true"]:not(:disabled)')||panel.querySelector('.options button:not(:disabled)');
+        if(current)current.focus({preventScroll:true});
+      }
+    }
+    function optionGrid(values,kind,current,disabled,select){
+      const heading=document.createElement('div');heading.className='panel-heading';
+      const title=document.createElement('span');title.textContent=kind==='months'?'Choose a month':'Choose a year';
+      const back=document.createElement('button');back.type='button';back.textContent='Back to dates';
+      back.onclick=()=>{changeView('days');(kind==='months'?monthButton:yearButton).focus()};
+      heading.append(title,back);panel.append(heading);
+      if(kind==='years'){
+        const range=document.createElement('div');range.className='year-range';
+        const backPage=document.createElement('button'),forwardPage=document.createElement('button');
+        backPage.type=forwardPage.type='button';backPage.className=forwardPage.className='cal-icon';
+        backPage.innerHTML=chevron('prev');forwardPage.innerHTML=chevron('next');
+        backPage.setAttribute('aria-label','Previous years');forwardPage.setAttribute('aria-label','Next years');
+        backPage.disabled=yearPage===0;forwardPage.disabled=year+12*(yearPage+1)>lastYear;
+        const text=document.createElement('span');text.textContent=values[0]+' – '+values[values.length-1];text.setAttribute('aria-live','polite');
+        backPage.onclick=()=>{yearPage--;render();panel.querySelector('.options button:not(:disabled)').focus()};
+        forwardPage.onclick=()=>{yearPage++;render();panel.querySelector('.options button:not(:disabled)').focus()};
+        range.append(backPage,text,forwardPage);panel.append(range);
+      }
+      const options=document.createElement('div');options.className='options '+kind;
+      for(const value of values){
+        const b=document.createElement('button');b.type='button';
+        b.textContent=kind==='months'?labels[value]:value;
+        b.setAttribute('aria-pressed',value===current);
+        b.disabled=disabled(value);
+        b.onclick=()=>{select(value);changeView('days');(kind==='months'?monthButton:yearButton).focus()};
+        options.append(b);
+      }
+      panel.append(options);
     }
     function render(){
       const y=Math.floor(cursor/12),m=cursor%12;
-      months.value=m;years.value=y;
-      [...months.options].forEach((o,i)=>o.disabled=y*12+i<start);
-      prev.disabled=cursor===start;next.disabled=y===year+20&&m===11;
+      monthButton.querySelector('span').textContent=labels[m];
+      yearButton.querySelector('span').textContent=y;
+      monthButton.setAttribute('aria-label','Choose month, '+labels[m]);
+      yearButton.setAttribute('aria-label','Choose year, '+y);
+      monthButton.setAttribute('aria-pressed',view==='months');
+      yearButton.setAttribute('aria-pressed',view==='years');
+      prev.disabled=view!=='days'||cursor===start;
+      next.disabled=view!=='days'||cursor===end;
+      footer.hidden=view!=='days';
+      panel.replaceChildren();
+      if(view==='months'){
+        optionGrid(Array.from({length:12},(_,i)=>i),'months',m,i=>y*12+i<start,i=>cursor=clamp(y*12+i));
+        return;
+      }
+      if(view==='years'){
+        const first=year+yearPage*12;
+        optionGrid(Array.from({length:Math.min(12,lastYear-first+1)},(_,i)=>first+i),'years',y,()=>false,i=>cursor=clamp(i*12+m));
+        return;
+      }
       flex.textContent='Any day in '+labels[m];
       flex.onclick=()=>choose(0,labels[m]+' '+y+' (flexible)');
+      const grid=document.createElement('div');grid.className='days';
+      grid.setAttribute('aria-label',labels[m]+' '+y);
       grid.innerHTML='Su Mo Tu We Th Fr Sa'.split(' ').map(w=>'<span>'+w+'</span>').join('');
       for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
-        const b=document.createElement('button');
+        const b=document.createElement('button');b.type='button';
         const label=String(n).padStart(2,'0')+' '+labels[m].slice(0,3)+' '+y;
         b.textContent=n;b.setAttribute('aria-label',label);
         b.setAttribute('aria-pressed',chosen===cursor&&selected===n);
@@ -130,11 +220,14 @@ function setupCalendar(trigger){
         if(cursor===start&&n===day)b.setAttribute('aria-current','date');
         b.onclick=()=>choose(n,label);grid.append(b);
       }
+      panel.append(grid);
     }
-    closeBtn.onclick=()=>cal.close();clear.onclick=()=>choose(0,'');
-    prev.onclick=()=>{cursor--;render()};next.onclick=()=>{cursor++;render()};
-    months.onchange=years.onchange=()=>{cursor=Math.max(start,years.value*12+Number(months.value));render()};
-    render();cal.showModal();
+    cal.querySelector('.cal-close').onclick=()=>{cal.close();trigger.focus({preventScroll:true})};
+    clear.onclick=()=>choose(0,'');
+    prev.onclick=()=>{cursor=clamp(cursor-1);render()};next.onclick=()=>{cursor=clamp(cursor+1);render()};
+    monthButton.onclick=()=>changeView(view==='months'?'days':'months',view!=='months');
+    yearButton.onclick=()=>changeView(view==='years'?'days':'years',view!=='years');
+    render();cal.showModal();monthButton.focus({preventScroll:true});
   };
 }
 function plan(i=0,previous={}){
